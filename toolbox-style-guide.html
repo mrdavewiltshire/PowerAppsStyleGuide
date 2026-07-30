@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Partner ToolBox: Style Guide</title>
+<style>
+  :root{
+    --purple:#4F52B2; --purple-hover:#444791; --purple-light:#EBEBFA;
+    --fg1:#242424; --fg2:#424242; --fg3:#616161; --fg-disabled:#9E9E9E;
+    --surface:#FFFFFF; --card:#F5F5F5; --stroke:#E6E6E6; --page:#EDEDF2;
+    --good:#0E700E; --good-bg:#F1FAF1; --bad:#B10E1C; --bad-bg:#FDF3F4;
+    --sel-border:#C9C9F0;
+  }
+  body.dark{
+    --purple:#7B7EDD; --purple-hover:#9193E8; --purple-light:#33345C;
+    --fg1:#F0F0F0; --fg2:#D6D6D6; --fg3:#A0A0A0; --fg-disabled:#707070;
+    --surface:#1F1F22; --card:#2B2B2E; --stroke:#3A3A3E; --page:#141416;
+    --good:#6CCB6C; --good-bg:#1E2E1E; --bad:#F1707B; --bad-bg:#3A2225;
+    --sel-border:#4B4D8F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:var(--page); color:var(--fg1);
+    padding:40px 24px 80px; transition:background .2s,color .2s;
+  }
+  .wrap{max-width:960px;margin:0 auto;}
+
+  .masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:8px;flex-wrap:wrap;}
+  h1{font-size:28px;line-height:36px;font-weight:600;color:var(--purple);}
+  .sub{font-size:14px;line-height:20px;color:var(--fg3);margin-top:6px;max-width:620px;}
+  .mode-btn{
+    background:var(--surface);border:1px solid var(--stroke);color:var(--fg1);
+    font-family:inherit;font-size:14px;font-weight:600;border-radius:8px;
+    padding:9px 16px;cursor:pointer;white-space:nowrap;
+  }
+  .mode-btn:hover{border-color:var(--purple);color:var(--purple);}
+  .hint{font-size:12px;color:var(--fg-disabled);margin-top:6px;text-align:right;}
+
+  h2{font-size:20px;line-height:26px;font-weight:600;color:var(--purple);margin:44px 0 6px;}
+  .lede{font-size:14px;line-height:21px;color:var(--fg3);margin-bottom:16px;max-width:680px;}
+
+  .panel{background:var(--surface);border:1px solid var(--stroke);border-radius:12px;padding:22px;}
+
+  /* Principles */
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:820px){.principles{grid-template-columns:1fr 1fr;}}
+  .principle{background:var(--surface);border:1px solid var(--stroke);border-radius:10px;padding:16px;}
+  .principle .n{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);}
+  .principle .t{font-size:14px;line-height:20px;margin-top:5px;}
+
+  /* Type ramp */
+  .ramp-row{display:grid;grid-template-columns:170px 1fr 230px;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--stroke);}
+  .ramp-row:last-child{border-bottom:none;}
+  .ramp-role{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fg3);}
+  .ramp-spec{font-size:12px;line-height:17px;color:var(--fg3);text-align:right;font-variant-numeric:tabular-nums;}
+  .ramp-spec b{color:var(--fg1);font-weight:600;display:block;}
+  @media(max-width:720px){.ramp-row{grid-template-columns:1fr;gap:4px;}.ramp-spec{text-align:left;}.ramp-spec b{display:inline;margin-right:8px;}}
+  .t-kpi{font-size:28px;line-height:36px;font-weight:600;}
+  .t-header{font-size:16px;line-height:22px;font-weight:600;color:var(--purple);}
+  .t-value{font-size:16px;line-height:22px;font-weight:600;}
+  .t-label{font-size:12px;line-height:16px;color:var(--fg3);}
+  .t-tab{font-size:14px;font-weight:600;color:var(--purple);border-bottom:2px solid var(--purple);padding-bottom:2px;}
+  .t-tab-off{font-size:14px;color:var(--fg-disabled);margin-left:14px;}
+
+  /* Colour swatches */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:820px){.swatches{grid-template-columns:repeat(2,1fr);}}
+  .swatch{border:1px solid var(--stroke);border-radius:10px;overflow:hidden;background:var(--surface);}
+  .swatch .chip{height:64px;display:flex;align-items:flex-end;padding:8px 10px;}
+  .swatch .chip code{font-family:Consolas,Menlo,monospace;font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.85);color:#242424;}
+  .swatch .meta{padding:9px 12px 11px;}
+  .swatch .tok{font-size:13px;font-weight:600;}
+  .swatch .role{font-size:11px;line-height:15px;color:var(--fg3);margin-top:2px;}
+  .swatch .rgba{font-family:Consolas,Menlo,monospace;font-size:10px;color:var(--fg-disabled);margin-top:4px;}
+
+  /* Component examples */
+  .examples{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:720px){.examples{grid-template-columns:1fr;}}
+  .ex{background:var(--surface);border:1px solid var(--stroke);border-radius:10px;padding:16px;}
+  .ex-cap{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-disabled);margin-bottom:12px;}
+  .dcard{background:var(--card);border-radius:8px;padding:12px 14px;}
+  .dcard + .dcard{margin-top:8px;}
+  .cap1{font-size:12px;line-height:16px;color:var(--fg3);margin-bottom:2px;}
+  .val{font-size:16px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 10px;border-radius:10px;margin-top:5px;}
+  .pill.pos{color:var(--good);background:var(--good-bg);}
+  .pill.neg{color:var(--bad);background:var(--bad-bg);}
+  .sp-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid transparent;}
+  .sp-row.selected{background:var(--purple-light);border-color:var(--sel-border);}
+  .sp-row .cols{display:flex;flex:1;gap:20px;}
+  .btn{background:var(--purple);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:14px;font-weight:600;padding:8px 16px;cursor:pointer;}
+  .btn:hover{background:var(--purple-hover);}
+  .btn.secondary{background:transparent;color:var(--purple);border:1px solid var(--purple);margin-left:8px;}
+
+  /* Code */
+  pre{background:var(--card);border:1px solid var(--stroke);border-radius:10px;padding:16px 18px;overflow-x:auto;
+    font-family:Consolas,Menlo,monospace;font-size:12px;line-height:18px;color:var(--fg1);}
+
+  /* Do / don't */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:720px){.rules{grid-template-columns:1fr;}}
+  .rule-col{border-radius:10px;padding:16px;border:1px solid var(--stroke);background:var(--surface);}
+  .rule-col h3{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;}
+  .rule-col.do h3{color:var(--good);}
+  .rule-col.dont h3{color:var(--bad);}
+  .rule-col li{font-size:14px;line-height:20px;margin:0 0 8px 18px;color:var(--fg2);}
+
+  .foot{margin-top:52px;font-size:12px;color:var(--fg-disabled);border-top:1px solid var(--stroke);padding-top:16px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div>
+      <h1>Trade Partner ToolBox: Style Guide</h1>
+      <div class="sub">Typography, colour and component standards for ToolBox and other Smart Working apps. Aligned to the Microsoft Fluent 2 design language. All values are ready to use in Power Apps.</div>
+    </div>
+    <div>
+      <button class="mode-btn" onclick="toggleMode()" id="modeBtn">View dark mode</button>
+      <div class="hint">This page is built with the tokens it documents</div>
+    </div>
+  </div>
+
+  <h2>Principles</h2>
+  <div class="principles">
+    <div class="principle"><div class="n">1. Labels whisper</div><div class="t">Labels are small, regular weight and muted. They identify the data, they never compete with it.</div></div>
+    <div class="principle"><div class="n">2. Values speak</div><div class="t">Values are larger, semibold and high contrast. The answer always dominates the question.</div></div>
+    <div class="principle"><div class="n">3. One emphasis</div><div class="t">One semibold element per component. Fluent uses semibold (600) for emphasis, never heavy bold.</div></div>
+    <div class="principle"><div class="n">4. Colour is structure</div><div class="t">Brand colour marks headers, navigation and actions only. Data stays neutral.</div></div>
+  </div>
+
+  <h2>Type ramp</h2>
+  <div class="lede">Five roles, all on the Fluent 2 ramp. Every text control in an app must map to exactly one of these. If a piece of text does not fit a role, question whether it needs to exist.</div>
+  <div class="panel">
+    <div class="ramp-row">
+      <div class="ramp-role">KPI value</div>
+      <div class="t-kpi">&pound;17,131.68</div>
+      <div class="ramp-spec"><b>Title 2</b>28px / 36 &middot; Semibold 600 &middot; Fg1</div>
+    </div>
+    <div class="ramp-row">
+      <div class="ramp-role">Section header</div>
+      <div class="t-header">Spend trend</div>
+      <div class="ramp-spec"><b>Subtitle 2</b>16px / 22 &middot; Semibold 600 &middot; Brand</div>
+    </div>
+    <div class="ramp-row">
+      <div class="ramp-role">Tab</div>
+      <div><span class="t-tab">Overview</span><span class="t-tab-off">Orders</span></div>
+      <div class="ramp-spec"><b>Body 1 / Body 1 Strong</b>14px / 20 &middot; Semibold active, regular inactive</div>
+    </div>
+    <div class="ramp-row">
+      <div class="ramp-role">Card value</div>
+      <div class="t-value">&pound;18,400</div>
+      <div class="ramp-spec"><b>Subtitle 2</b>16px / 22 &middot; Semibold 600 &middot; Fg1</div>
+    </div>
+    <div class="ramp-row">
+      <div class="ramp-role">Card label</div>
+      <div class="t-label">Ave spend, 52 weeks</div>
+      <div class="ramp-spec"><b>Caption 1</b>12px / 16 &middot; Regular 400 &middot; Fg3</div>
+    </div>
+  </div>
+
+  <h2>Colour tokens</h2>
+  <div class="lede">Sixteen tokens cover the whole app. Use the toggle above to see both modes; the swatches below always show the current mode's values. Dark mode is not an inversion: brand purple, green and red are lightened to keep readable contrast on dark surfaces.</div>
+  <div class="swatches" id="swatches"></div>
+
+  <h2>Components</h2>
+  <div class="lede">The tokens and ramp in use. These are the reference treatments for the most common patterns.</div>
+  <div class="examples">
+    <div class="ex">
+      <div class="ex-cap">Data card: label above value</div>
+      <div class="dcard"><div class="cap1">Most common day</div><div class="val">Tuesday</div></div>
+      <div class="dcard"><div class="cap1">Week 24 sales</div><div class="val">&pound;17,131.68</div>
+        <span class="pill pos">&#9650; 5.8% vs week 23</span></div>
+    </div>
+    <div class="ex">
+      <div class="ex-cap">List row: default and selected</div>
+      <div class="sp-row">
+        <div class="cols">
+          <div><div class="cap1">Customer</div><div class="val" style="font-size:14px">Hartley Plumbing</div></div>
+          <div><div class="cap1">Spend</div><div class="val" style="font-size:14px">&pound;4,210</div></div>
+        </div>
+      </div>
+      <div class="sp-row selected">
+        <div class="cols">
+          <div><div class="cap1">Customer</div><div class="val" style="font-size:14px">KJB Electrical</div></div>
+          <div><div class="cap1">Spend</div><div class="val" style="font-size:14px">&pound;6,400</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="ex-cap">Status pills</div>
+      <span class="pill pos">&#9650; +12% trending up</span>
+      <span class="pill neg" style="margin-left:8px">&#9660; -21% trending down</span>
+      <div class="cap1" style="margin-top:12px">Good and Bad tokens are reserved for trend and status. Never use them decoratively.</div>
+    </div>
+    <div class="ex">
+      <div class="ex-cap">Buttons</div>
+      <button class="btn">Primary action</button>
+      <button class="btn secondary">Secondary</button>
+      <div class="cap1" style="margin-top:12px">One primary button per view. Fill: Brand, HoverFill: BrandHover.</div>
+    </div>
+  </div>
+
+  <h2>Power Apps implementation</h2>
+  <div class="lede">Define the theme once as a named formula in App.Formulas, keyed off a dark mode variable. Controls reference tokens (Theme.Fg3, Theme.Card), never hexes. The toggle is Set(gblDarkMode, !gblDarkMode) and the whole app re-skins instantly.</div>
+  <pre>Theme = If(gblDarkMode,
+    {
+        Brand: ColorValue("#7B7EDD"),
+        BrandHover: ColorValue("#9193E8"),
+        BrandLight: ColorValue("#33345C"),
+        Fg1: ColorValue("#F0F0F0"),
+        Fg2: ColorValue("#D6D6D6"),
+        Fg3: ColorValue("#A0A0A0"),
+        FgDisabled: ColorValue("#707070"),
+        Surface: ColorValue("#1F1F22"),
+        Card: ColorValue("#2B2B2E"),
+        Stroke: ColorValue("#3A3A3E"),
+        Page: ColorValue("#141416"),
+        Good: ColorValue("#6CCB6C"),
+        GoodBg: ColorValue("#1E2E1E"),
+        Bad: ColorValue("#F1707B"),
+        BadBg: ColorValue("#3A2225"),
+        SelectedBorder: ColorValue("#4B4D8F")
+    },
+    {
+        Brand: ColorValue("#4F52B2"),
+        BrandHover: ColorValue("#444791"),
+        BrandLight: ColorValue("#EBEBFA"),
+        Fg1: ColorValue("#242424"),
+        Fg2: ColorValue("#424242"),
+        Fg3: ColorValue("#616161"),
+        FgDisabled: ColorValue("#9E9E9E"),
+        Surface: ColorValue("#FFFFFF"),
+        Card: ColorValue("#F5F5F5"),
+        Stroke: ColorValue("#E6E6E6"),
+        Page: ColorValue("#EDEDF2"),
+        Good: ColorValue("#0E700E"),
+        GoodBg: ColorValue("#F1FAF1"),
+        Bad: ColorValue("#B10E1C"),
+        BadBg: ColorValue("#FDF3F4"),
+        SelectedBorder: ColorValue("#C9C9F0")
+    }
+)</pre>
+
+  <h2>Do and don't</h2>
+  <div class="rules">
+    <div class="rule-col do">
+      <h3>Do</h3>
+      <ul>
+        <li>Stack labels above values (Caption 1 over Subtitle 2)</li>
+        <li>Use sentence case for all labels and headers</li>
+        <li>Reference Theme tokens for every colour</li>
+        <li>Reserve purple for headers, tabs, navigation and primary actions</li>
+        <li>Use semibold (600) for emphasis</li>
+        <li>Give lists a visible selected state (BrandLight fill, SelectedBorder outline)</li>
+      </ul>
+    </div>
+    <div class="rule-col dont">
+      <h3>Don't</h3>
+      <ul>
+        <li>Set label and value at the same size and weight</li>
+        <li>Hard-code a hex on any control</li>
+        <li>Use bold (700) anywhere</li>
+        <li>Use Good or Bad colours decoratively</li>
+        <li>Use Title Case On Every Word</li>
+        <li>Introduce a sixth type size; if it isn't on the ramp, it isn't in the app</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">Smart Working team &middot; Trade Partner ToolBox style guide &middot; Type and neutral tokens aligned to Microsoft Fluent 2 &middot; July 2026</div>
+</div>
+
+<script>
+const LIGHT = [
+  ["Brand","#4F52B2","Headers, tabs, icons, primary buttons","RGBA(79, 82, 178, 1)"],
+  ["BrandHover","#444791","Button hover state","RGBA(68, 71, 145, 1)"],
+  ["BrandLight","#EBEBFA","Selected rows, icon circles, active nav","RGBA(235, 235, 250, 1)"],
+  ["Fg1","#242424","Values and KPI figures","RGBA(36, 36, 36, 1)"],
+  ["Fg2","#424242","Secondary text, inactive nav","RGBA(66, 66, 66, 1)"],
+  ["Fg3","#616161","Labels (Caption 1)","RGBA(97, 97, 97, 1)"],
+  ["FgDisabled","#9E9E9E","Inactive tabs, footnotes","RGBA(158, 158, 158, 1)"],
+  ["Surface","#FFFFFF","Card and panel backgrounds","RGBA(255, 255, 255, 1)"],
+  ["Card","#F5F5F5","Inner data cards","RGBA(245, 245, 245, 1)"],
+  ["Stroke","#E6E6E6","Borders and dividers","RGBA(230, 230, 230, 1)"],
+  ["Page","#EDEDF2","App background","RGBA(237, 237, 242, 1)"],
+  ["Good","#0E700E","Positive trend text","RGBA(14, 112, 14, 1)"],
+  ["GoodBg","#F1FAF1","Positive pill background","RGBA(241, 250, 241, 1)"],
+  ["Bad","#B10E1C","Negative trend text","RGBA(177, 14, 28, 1)"],
+  ["BadBg","#FDF3F4","Negative pill background","RGBA(253, 243, 244, 1)"],
+  ["SelectedBorder","#C9C9F0","Selected row outline","RGBA(201, 201, 240, 1)"],
+];
+const DARK = [
+  ["Brand","#7B7EDD","Lightened for contrast on dark","RGBA(123, 126, 221, 1)"],
+  ["BrandHover","#9193E8","Button hover state","RGBA(145, 147, 232, 1)"],
+  ["BrandLight","#33345C","Selected rows, icon circles, active nav","RGBA(51, 52, 92, 1)"],
+  ["Fg1","#F0F0F0","Values and KPI figures","RGBA(240, 240, 240, 1)"],
+  ["Fg2","#D6D6D6","Secondary text, inactive nav","RGBA(214, 214, 214, 1)"],
+  ["Fg3","#A0A0A0","Labels (Caption 1)","RGBA(160, 160, 160, 1)"],
+  ["FgDisabled","#707070","Inactive tabs, footnotes","RGBA(112, 112, 112, 1)"],
+  ["Surface","#1F1F22","Card and panel backgrounds","RGBA(31, 31, 34, 1)"],
+  ["Card","#2B2B2E","Inner data cards","RGBA(43, 43, 46, 1)"],
+  ["Stroke","#3A3A3E","Borders and dividers","RGBA(58, 58, 62, 1)"],
+  ["Page","#141416","App background","RGBA(20, 20, 22, 1)"],
+  ["Good","#6CCB6C","Positive trend text (lightened)","RGBA(108, 203, 108, 1)"],
+  ["GoodBg","#1E2E1E","Positive pill background","RGBA(30, 46, 30, 1)"],
+  ["Bad","#F1707B","Negative trend text (lightened)","RGBA(241, 112, 123, 1)"],
+  ["BadBg","#3A2225","Negative pill background","RGBA(58, 34, 37, 1)"],
+  ["SelectedBorder","#4B4D8F","Selected row outline","RGBA(75, 77, 143, 1)"],
+];
+
+function renderSwatches(){
+  const dark = document.body.classList.contains("dark");
+  const set = dark ? DARK : LIGHT;
+  document.getElementById("swatches").innerHTML = set.map(s=>`
+    <div class="swatch">
+      <div class="chip" style="background:${s[1]}"><code>${s[1]}</code></div>
+      <div class="meta">
+        <div class="tok">${s[0]}</div>
+        <div class="role">${s[2]}</div>
+        <div class="rgba">${s[3]}</div>
+      </div>
+    </div>`).join("");
+}
+function toggleMode(){
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  document.getElementById("modeBtn").textContent = dark ? "View light mode" : "View dark mode";
+  renderSwatches();
+}
+renderSwatches();
+</script>
+</body>
+</html>
