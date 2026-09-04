@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Never commit tenant credentials
+.env
+.env.*
+!.env.example
